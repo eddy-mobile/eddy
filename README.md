@@ -76,6 +76,8 @@ wake-ups; without it the phone stays constantly connected).
 - The relay forwards messages and stores no app data. Messages are encrypted in transit (HTTPS), but the relay
   provider (Cloudflare) could still read them while forwarding; if you prefer, run your own relay (`relay/relay.py`).
 
+See the full [privacy policy](PRIVACY.md).
+
 ## License
 
 [Apache License 2.0](LICENSE)
