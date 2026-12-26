@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Firebase project for wake-ups by push (from google-services.json; these values are public by design). -->
+<resources>
+    <string name="google_app_id" translatable="false">1:809601844818:android:fdf2601fc7d64edf4cc18b</string>
+    <string name="gcm_defaultSenderId" translatable="false">809601844818</string>
+    <string name="google_api_key" translatable="false">AIzaSyBb1DTzU75PepIAY7p5HWJ-X2hdf7qGweg</string>
+    <string name="google_crash_reporting_api_key" translatable="false">AIzaSyBb1DTzU75PepIAY7p5HWJ-X2hdf7qGweg</string>
+    <string name="project_id" translatable="false">eddy-f9c3b</string>
+    <string name="google_storage_bucket" translatable="false">eddy-f9c3b.firebasestorage.app</string>
+</resources>

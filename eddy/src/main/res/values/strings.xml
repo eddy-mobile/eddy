@@ -1,0 +1,230 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Default (English) strings. Add values-xx/strings.xml for other languages. -->
+<resources>
+    <string name="app_name" translatable="false">Eddy</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">Home</string>
+    <string name="nav_dev">Developer Tools</string>
+    <string name="nav_open">Open menu</string>
+    <string name="label_language">Language</string>
+    <string name="lang_system">System default</string>
+    <string name="theme_light">Light theme</string>
+    <string name="theme_dark">Dark theme</string>
+    <string name="theme_darker">Darker theme</string>
+
+    <!-- Status -->
+    <string name="status_connected">connected</string>
+    <string name="status_offline">offline</string>
+    <string name="status_reconnecting">connecting</string>
+    <string name="status_disconnecting">disconnecting</string>
+
+    <!-- Home -->
+    <string name="label_claude">AI assistant</string>
+    <string name="action_connect">Connect</string>
+    <string name="action_disconnect">Disconnect</string>
+    <string name="action_connect_ai">Connect your AI assistant</string>
+    <string name="ai_connected">AI assistant connected</string>
+    <string name="ai_connecting">Connecting…</string>
+    <string name="connector_hint">Add it to your AI assistant as a custom connector, with no sign-in.</string>
+    <string name="connector_hint_signin">Or manually add the URL as a custom connector.</string>
+    <string name="action_add_to_claude">Add to Claude</string>
+    <string name="label_add_assistant">Add an assistant</string>
+    <string name="assistant_claude" translatable="false">Claude</string>
+    <string name="assistant_chatgpt" translatable="false">ChatGPT</string>
+    <string name="assistant_gemini" translatable="false">Gemini</string>
+    <string name="chatgpt_step_1">On chatgpt.com: Plugins → Add → Add a custom MCP server</string>
+    <string name="chatgpt_step_2">Name Eddy, paste the URL below, then allow the code here</string>
+    <string name="gemini_step_1">On a computer: gemini.google.com/devmode → Create new</string>
+    <string name="gemini_step_2">Paste the URL, then allow the code here</string>
+    <string name="action_open_chatgpt">Add to ChatGPT</string>
+    <string name="action_enter_code">Enter a code manually</string>
+    <string name="pair_enter_title">Enter a code</string>
+    <string name="action_revoke">Revoke access</string>
+    <string name="action_revoke_short">Revoke</string>
+    <string name="revoke_body">Every assistant connected to this phone is cut off and has to sign in again.</string>
+    <string name="revoked">Access revoked</string>
+    <string name="revoke_failed">Couldn\'t reach the relay, nothing changed</string>
+    <string name="pair_title">Connect %1$s?</string>
+    <string name="pair_body">%1$s (%2$s) will be able to create and update apps on this phone.</string>
+    <string name="pair_check">Allow only if this is the code on your screen.</string>
+    <string name="pair_enter_body">The code shown when your assistant asks you to sign in.</string>
+    <string name="pair_invalid">This code is not valid or has expired</string>
+    <string name="pair_allowed">Connected</string>
+    <string name="pair_denied">Denied</string>
+    <string name="action_allow">Allow</string>
+    <string name="action_deny">Deny</string>
+    <string name="action_continue">Continue</string>
+    <string name="ai_disconnecting">Disconnecting…</string>
+    <string name="busy_writing">Writing %1$s…</string>
+    <string name="busy_packaging">Packaging %1$s…</string>
+    <string name="busy_installing">Signing and installing %1$s…</string>
+    <string name="channel_github">GitHub sign-in</string>
+    <string name="github_code_title">GitHub code: %1$s</string>
+    <string name="github_code_text">Tap to open GitHub and enter it</string>
+    <string name="busy_building">Building %1$s on GitHub…</string>
+    <string name="busy_downloading">Downloading the APK…</string>
+    <string name="busy_confirm">Waiting for your confirmation…</string>
+    <string name="label_connector">Connector URL</string>
+    <string name="action_copy">Copy</string>
+    <string name="action_share">Share</string>
+    <string name="copied">Copied</string>
+    <string name="label_apps">Apps</string>
+    <string name="apps_empty">No apps yet.</string>
+    <string name="app_installed">installed</string>
+    <string name="app_not_installed">not installed</string>
+
+    <!-- Setup (required permissions) -->
+    <string name="setup_title">Almost there</string>
+    <string name="setup_install">Install apps</string>
+    <string name="setup_notifications">Notifications</string>
+    <string name="setup_install_why">Eddy packages your apps on this phone and installs them outside the Play Store. On the next screen, turn on \"Allow from this source\".</string>
+    <string name="setup_notifications_why">Install confirmations arrive as notifications, so you can approve them.</string>
+    <string name="action_grant">Allow</string>
+    <string name="setup_body">Eddy can\'t install apps or ask you to confirm until these are on.</string>
+    <string name="action_not_now">Not now</string>
+
+    <!-- Onboarding -->
+    <string name="ob1_title">If you want it done right…</string>
+    <string name="ob1_body">Ask your favorite AI assistant for an app, Eddy ships it to your phone.</string>
+    <string name="ob2_title">Built and signed here</string>
+    <string name="ob2_body">Eddy packages and signs every app right on your phone, with your own key. The key never leaves the device.</string>
+    <string name="ob3_title">Software is never finished, only released</string>
+    <string name="ob3_body">Ask your AI assistant for a change, Eddy updates the app in place. Your data is preserved.</string>
+    <string name="pp_body">Your apps are new to Google, so Play Protect offers to scan each new install. Your call:</string>
+    <string name="pp_keep_title">Keep it on</string>
+    <string name="pp_keep_body">When prompted, tap \"Scan app\" (it takes a few seconds) or \"More details\" → \"Install without scanning\".</string>
+    <string name="pp_off_title">Turn it off</string>
+    <string name="pp_off_body">%1$s, tap %2$s and turn off \"Scan apps with Play Protect\".</string>
+    <string name="action_got_it">Got it</string>
+    <string name="action_open_play_protect">Open Play Protect</string>
+    <string name="pp_manual">Play Store → your profile → Play Protect → Settings</string>
+    <string name="label_play_protect">Play Protect</string>
+    <string name="ob4_title">Two more things</string>
+    <string name="ob4_body">Without them, Eddy can\'t install apps or ask you to confirm.</string>
+    <string name="action_next">Next</string>
+    <string name="action_skip">Skip</string>
+    <string name="action_start">Start</string>
+
+    <!-- Dev tools -->
+    <string name="label_key">Signing key</string>
+    <string name="key_alias">Alias</string>
+    <string name="key_algorithm">Algorithm</string>
+    <string name="key_storage">Stored in</string>
+    <string name="key_storage_tee">Secure hardware (TEE)</string>
+    <string name="key_storage_strongbox">Secure chip (StrongBox)</string>
+    <string name="key_storage_software">Software</string>
+    <string name="key_exportable">Exportable</string>
+    <string name="key_subject">Certificate</string>
+    <string name="key_fingerprint">Fingerprint (SHA-256)</string>
+    <string name="key_created">Created</string>
+    <string name="yes">Yes</string>
+    <string name="no">No</string>
+    <string name="label_install_apk">Install an APK</string>
+    <string name="hint_apk_url">APK URL</string>
+    <string name="action_install_url">Download, sign and install</string>
+    <string name="action_pick_apk">Pick an APK file</string>
+    <string name="label_log">Log</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="mcp_hint">You may need to start a new chat to apply changes.</string>
+    <string name="label_relay">Relay</string>
+    <string name="relay_body">Carries messages between your assistant and this phone. %1$s</string>
+    <string name="relay_guide_link">Host your own</string>
+    <string name="relay_checking">Checking…</string>
+    <string name="relay_ok">Relay works (%1$d ms round trip), saved</string>
+    <string name="relay_ok_default">Using Eddy\'s relay (%1$d ms round trip)</string>
+    <string name="relay_err_url">Not a valid URL</string>
+    <string name="relay_err_https">Use an https URL: the connection must be encrypted</string>
+    <string name="relay_err_unreachable">Can\'t reach this relay</string>
+    <string name="relay_err_not_relay">This server is not an Eddy relay</string>
+    <string name="relay_err_protocol">This relay speaks a different protocol version</string>
+    <string name="relay_err_roundtrip">The relay answers but doesn\'t pass messages through</string>
+    <string name="action_remove">Remove</string>
+    <string name="relay_removed">Back to Eddy\'s relay</string>
+    <string name="label_push">Push</string>
+    <string name="label_native">Native builds</string>
+    <string name="native_body">Kotlin, Flutter and React Native apps, built for free on your GitHub. Ask your assistant to set it up.</string>
+    <string name="native_body_ready">Your assistant builds native apps here. Remove signs Eddy out of GitHub; the repository stays yours.</string>
+    <string name="native_ready" translatable="false">GitHub · %1$s</string>
+    <string name="native_removed">Signed out of GitHub</string>
+    <string name="push_body">Wake-up push notification server. %1$s</string>
+    <string name="push_guide_link">Use your own</string>
+    <string name="push_only_default_relay">Works with Eddy\'s relay only. With your relay, the phone stays connected.</string>
+    <string name="push_current">UnifiedPush through %1$s</string>
+    <string name="action_use_unifiedpush">Use UnifiedPush</string>
+    <string name="push_checking">Checking…</string>
+    <string name="push_ok">UnifiedPush works through %1$s (%2$d ms), saved</string>
+    <string name="push_removed">Back to Google</string>
+    <string name="push_err_battery">Allow Eddy to run in the background, then try again</string>
+    <string name="push_err_no_app">No UnifiedPush app on this phone</string>
+    <string name="push_err_no_endpoint">%1$s did not register Eddy</string>
+    <string name="push_err_relay">The relay can\'t reach the push server</string>
+    <string name="push_err_no_message">The test push did not arrive</string>
+    <string name="push_guide_title">Your own push</string>
+    <string name="push_guide_intro">Use UnifiedPush to send it through a server you choose.</string>
+    <string name="push_step_1">Install a UnifiedPush app, e.g.:</string>
+    <string name="push_cmd_1" translatable="false">ntfy (Play Store, F-Droid)</string>
+    <string name="push_step_2">Optional: in the app, set your own server, e.g.:</string>
+    <string name="push_cmd_2" translatable="false">docker run -p 80:80 binwiederhier/ntfy serve</string>
+    <string name="push_step_3">Tap \"Use UnifiedPush\" here and allow Eddy to run in the background</string>
+    <string name="relay_guide_title">Your own relay</string>
+    <string name="relay_guide_intro">It only forwards messages and stores nothing. Any HTTPS server can run it.</string>
+    <string name="relay_step_1">Run the relay, e.g.:</string>
+    <string name="relay_cmd_1" translatable="false">python3 relay/relay.py 8787</string>
+    <string name="relay_step_2">Expose it over HTTPS, e.g.:</string>
+    <string name="relay_cmd_2" translatable="false">cloudflared tunnel --url http://localhost:8787</string>
+    <string name="relay_step_3">Paste its URL here and save</string>
+    <string name="relay_endpoints">Endpoints</string>
+    <string name="relay_endpoint_list" translatable="false">"GET  /health                {\"ok\": true, \"service\": \"eddy-relay\", \"protocol\": 1, \"auth\": \"oauth\"}\nPOST /mcp                   assistant → relay (signed in)\n     /register /authorize /token   sign-in (OAuth + code)\nGET  /pair/{code}           the code Eddy allows\nGET  /phone/{channel}/next  phone long poll, 25 s\nPOST /phone/{channel}/reply phone → relay"</string>
+    <string name="action_delete">Delete</string>
+    <string name="delete_title">Delete %1$s?</string>
+    <string name="delete_body">Its sources are removed from this phone for good.</string>
+    <string name="action_install">Install</string>
+    <string name="action_update">Update</string>
+    <string name="installing">Installing…</string>
+    <string name="action_close_x">Close</string>
+    <string name="label_mcp">MCP server</string>
+    <string name="mcp_instructions">Instructions</string>
+    <string name="mcp_tools">Tools</string>
+    <string name="action_save">Save</string>
+    <string name="action_reset">Reset</string>
+    <string name="saved">Saved</string>
+
+    <!-- App details -->
+    <string name="action_open">Open</string>
+    <string name="action_export">Export sources</string>
+    <string name="action_uninstall">Uninstall</string>
+    <string name="label_details">Details</string>
+    <string name="label_files">Files</string>
+    <string name="detail_package">Package</string>
+    <string name="detail_built">Built</string>
+    <string name="detail_installed">Installed</string>
+    <string name="detail_permissions">Permissions</string>
+    <string name="detail_none">none</string>
+    <string name="detail_signed">Signed by</string>
+    <string name="detail_your_key">Your key</string>
+    <string name="detail_other_key">Another key</string>
+    <string name="exported">Exported</string>
+    <string name="label_data">Data</string>
+    <string name="data_body">What the app saved on this phone, as a zip file.</string>
+    <string name="data_old_app">This app was built before data export. Reinstall it to enable it; its data stays.</string>
+    <string name="action_reinstall">Reinstall</string>
+    <string name="action_export_data">Export data</string>
+    <string name="action_import_data">Import data</string>
+    <string name="action_choose_file">Choose file</string>
+    <string name="import_title">Replace the data of %1$s?</string>
+    <string name="import_body">The app\'s current data is replaced by the file you choose. The app closes if it is open.</string>
+    <string name="data_exported">Data exported</string>
+    <string name="data_imported">Data imported</string>
+    <string name="data_failed">Failed: %1$s</string>
+
+    <!-- Notifications -->
+    <string name="channel_relay">Connection to your AI assistant</string>
+    <string name="channel_install">Installs</string>
+    <string name="notif_connected_title">Connected</string>
+    <string name="notif_connecting_title">Connecting…</string>
+    <string name="notif_connected_text">Your AI assistant can now create and update your apps</string>
+    <string name="notif_confirm_install">Confirm the install</string>
+    <string name="notif_install_failed">Install failed</string>
+    <string name="notif_tap">Tap to continue</string>
+</resources>

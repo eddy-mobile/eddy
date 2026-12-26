@@ -1,0 +1,31 @@
+name = "eddy-relay"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+
+[[durable_objects.bindings]]
+name = "PHONE"
+class_name = "Phone"
+
+# SQLite-backed Durable Objects are available on the Workers Free plan; nothing is stored anyway.
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Phone"]
+
+[[durable_objects.bindings]]
+name = "PAIRING"
+class_name = "Pairing"
+
+[[migrations]]
+tag = "v2"
+new_sqlite_classes = ["Pairing"]
+
+# Per-IP request rates: sign-in endpoints (register, authorize, token, pairing) and everything else.
+[[ratelimits]]
+name = "SIGNIN_LIMIT"
+namespace_id = "1001"
+simple = { limit = 120, period = 60 }
+
+[[ratelimits]]
+name = "TRAFFIC_LIMIT"
+namespace_id = "1002"
+simple = { limit = 600, period = 60 }

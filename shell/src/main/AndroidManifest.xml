@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <!-- Permission slots: Eddy rewrites each one to a real permission the app asked for (camera,
+         microphone, location, notifications) or leaves it as is: an unknown name grants nothing. -->
+    <uses-permission android:name="app.eddy.shell.SLOT_PERMISSION_1" />
+    <uses-permission android:name="app.eddy.shell.SLOT_PERMISSION_2" />
+    <uses-permission android:name="app.eddy.shell.SLOT_PERMISSION_3" />
+    <uses-permission android:name="app.eddy.shell.SLOT_PERMISSION_4" />
+    <uses-permission android:name="app.eddy.shell.SLOT_PERMISSION_5" />
+    <uses-permission android:name="app.eddy.shell.SLOT_PERMISSION_6" />
+    <uses-permission android:name="app.eddy.shell.SLOT_PERMISSION_7" />
+    <uses-permission android:name="app.eddy.shell.SLOT_PERMISSION_8" />
+    <uses-permission android:name="app.eddy.shell.SLOT_PERMISSION_9" />
+    <uses-permission android:name="app.eddy.shell.SLOT_PERMISSION_10" />
+
+    <!-- The label is a literal on purpose: the installer replaces it in the binary manifest.
+         hasFragileUserData: uninstalling offers "Keep app data"; reinstalling (same key) brings it back. -->
+    <application
+        android:label="EddyShellPlaceholderLabel"
+        android:icon="@mipmap/ic_launcher"
+        android:allowBackup="true"
+        android:hasFragileUserData="true"
+        android:theme="@android:style/Theme.Material.Light.NoActionBar">
+        <activity
+            android:name="app.eddy.shell.ShellActivity"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|uiMode">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <!-- Share menu: Eddy rewrites these placeholder actions to SEND / SEND_MULTIPLE when the app declares
+                 "share"; otherwise they match nothing and the app does not appear in the share menu. -->
+            <intent-filter>
+                <action android:name="app.eddy.shell.SLOT_SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="app.eddy.shell.SLOT_SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="image/*" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="app.eddy.shell.SLOT_SEND_MULTIPLE" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="image/*" />
+            </intent-filter>
+        </activity>
+
+        <!-- Reminders (exact alarms) and their rescheduling after a reboot, an update or a clock change. -->
+        <receiver android:name="app.eddy.shell.ReminderReceiver" android:exported="false" />
+        <receiver android:name="app.eddy.shell.BootReceiver" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+            </intent-filter>
+        </receiver>
+
+        <!-- Background task: background.html every N minutes (JobScheduler). -->
+        <service
+            android:name="app.eddy.shell.BackgroundJob"
+            android:exported="false"
+            android:permission="android.permission.BIND_JOB_SERVICE" />
+
+        <!-- Home screen widget: listed only when Eddy rewrites the placeholder action (the app declares "widget"). -->
+        <receiver android:name="app.eddy.shell.WidgetProvider" android:exported="true">
+            <intent-filter>
+                <action android:name="app.eddy.shell.SLOT_WIDGET" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_info" />
+        </receiver>
+        <!-- Data export/import for Eddy: own process, no UI; checks that the caller is Eddy. -->
+        <activity
+            android:name="app.eddy.shell.DataActivity"
+            android:exported="true"
+            android:process=":data"
+            android:excludeFromRecents="true"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+    </application>
+</manifest>

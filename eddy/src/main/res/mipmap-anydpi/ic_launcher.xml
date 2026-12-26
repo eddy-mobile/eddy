@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Eddy: the "Archi" mark, aquamarine on black (Vortice). Monochrome layer for themed icons. -->
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <background android:drawable="@drawable/ic_eddy_background" />
+    <foreground android:drawable="@drawable/ic_eddy_foreground" />
+    <monochrome android:drawable="@drawable/ic_eddy_monochrome" />
+</adaptive-icon>

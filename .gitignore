@@ -1,0 +1,31 @@
+# Build output
+.gradle/
+build/
+*/build/
+.kotlin/
+local.properties
+
+# IDE / OS
+.idea/
+*.iml
+.DS_Store
+
+# Python
+__pycache__/
+
+# Cloudflare Wrangler local state (account details)
+.wrangler/
+
+# Signing keys never belong here (release key lives in ~/.config/eddy/)
+*.jks
+*.keystore
+release.properties
+
+# Private, local only: notes, prototype material and the pre-release history
+.git-private-history/
+CONTEXT.md
+REPORT.md
+dist/
+docs/
+samples/
+scripts/
