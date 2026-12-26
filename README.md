@@ -73,10 +73,8 @@ wake-ups; without it the phone stays constantly connected).
 
 - Your signing key is generated in the phone's secure hardware and cannot be exported.
 - App sources stay on the phone (and in your own GitHub repository for native builds).
-- The relay forwards messages and stores no app data. Like any HTTPS service it terminates TLS, so messages pass
-  through Cloudflare in clear inside the relay; if you prefer, run your own relay (`relay/relay.py`).
-- Updates an assistant makes silently are announced with a notification, and APKs from a URL (`install_apk`)
-  always need your confirmation on the phone.
+- The relay forwards messages and stores no app data. Messages are HTTPS-encrypted on the way, but the relay
+  provider (Cloudflare) could still read them while forwarding; if you prefer, run your own relay (`relay/relay.py`).
 
 ## License
 
