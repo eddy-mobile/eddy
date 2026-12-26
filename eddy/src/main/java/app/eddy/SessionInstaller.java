@@ -32,13 +32,18 @@ public final class SessionInstaller {
     static final long QUEUE_WAIT_MS = 45_000;
 
     public static int install(Context ctx, File apk, ApkSigning.Meta meta, Log log) throws Exception {
+        return install(ctx, apk, meta, log, false, false);
+    }
+
+    public static int install(Context ctx, File apk, ApkSigning.Meta meta, Log log, boolean askUser,
+                              boolean byAssistant) throws Exception {
         replaceOlder(ctx, meta.packageName, log);
         if (!InstallWaiters.enqueue(QUEUE_WAIT_MS)) {
             throw new IllegalStateException("Another install is still waiting for the user's confirmation on the "
                     + "phone. Ask them to finish it (or cancel it), then try again.");
         }
         try {
-            return installNow(ctx, apk, meta, log);
+            return installNow(ctx, apk, meta, log, askUser, byAssistant);
         } catch (Exception e) {
             InstallWaiters.abandon();
             throw e;
@@ -69,7 +74,8 @@ public final class SessionInstaller {
         if (any) SystemClock.sleep(2000);
     }
 
-    private static int installNow(Context ctx, File apk, ApkSigning.Meta meta, Log log) throws Exception {
+    private static int installNow(Context ctx, File apk, ApkSigning.Meta meta, Log log, boolean askUser,
+                                  boolean byAssistant) throws Exception {
         PackageInstaller pi = ctx.getPackageManager().getPackageInstaller();
         PackageInstaller.SessionParams params =
                 new PackageInstaller.SessionParams(PackageInstaller.SessionParams.MODE_FULL_INSTALL);
@@ -78,7 +84,7 @@ public final class SessionInstaller {
         params.setInstallReason(PackageManager.INSTALL_REASON_USER);
 
         SharedPreferences p = prefs(ctx);
-        int userAction = p.getInt(KEY_USER_ACTION, 2);
+        int userAction = askUser ? 1 : p.getInt(KEY_USER_ACTION, 2);
         boolean ownership = p.getBoolean(KEY_UPDATE_OWNERSHIP, true);
         StringBuilder opts = new StringBuilder();
         if (Build.VERSION.SDK_INT >= 31) {
@@ -120,6 +126,7 @@ public final class SessionInstaller {
             InstallWaiters.register(sessionId);
             log.i("Session " + sessionId + " created (" + opts.toString().trim() + "), commit…");
             InstallWaiters.hold(sessionId); // before commit: the outcome may arrive at once
+            if (byAssistant) InstallWaiters.byAssistant(sessionId, meta.label);
             session.commit(pending.getIntentSender());
         }
         return sessionId;

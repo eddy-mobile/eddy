@@ -227,4 +227,6 @@
     <string name="notif_confirm_install">Confirm the install</string>
     <string name="notif_install_failed">Install failed</string>
     <string name="notif_tap">Tap to continue</string>
+    <string name="notif_updated_title">%1$s updated by your assistant</string>
+    <string name="notif_updated_text">Now version %1$d. Tap to open it.</string>
 </resources>

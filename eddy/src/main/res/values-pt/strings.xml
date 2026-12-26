@@ -200,4 +200,6 @@
     <string name="notif_confirm_install">Confirme a instalação</string>
     <string name="notif_install_failed">Falha na instalação</string>
     <string name="notif_tap">Toque para continuar</string>
+    <string name="notif_updated_title">%1$s atualizado pelo seu assistente</string>
+    <string name="notif_updated_text">Agora é a versão %1$d. Toque para abrir.</string>
 </resources>

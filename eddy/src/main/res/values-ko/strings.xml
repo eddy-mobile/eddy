@@ -200,4 +200,6 @@
     <string name="notif_confirm_install">설치 확인</string>
     <string name="notif_install_failed">설치 실패</string>
     <string name="notif_tap">탭하여 계속</string>
+    <string name="notif_updated_title">어시스턴트가 %1$s을(를) 업데이트했습니다</string>
+    <string name="notif_updated_text">이제 버전 %1$d입니다. 탭하여 열기</string>
 </resources>

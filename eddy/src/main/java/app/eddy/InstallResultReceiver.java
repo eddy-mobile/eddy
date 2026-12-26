@@ -29,6 +29,7 @@ public class InstallResultReceiver extends BroadcastReceiver {
                     ? intent.getParcelableExtra(Intent.EXTRA_INTENT, Intent.class)
                     : intent.getParcelableExtra(Intent.EXTRA_INTENT);
             InstallWaiters.note(pkg, "Waiting for the user to confirm on the phone");
+            InstallWaiters.prompted(sessionId);
             if (confirm != null) {
                 InstallWaiters.pending(pkg, new Intent(confirm), sessionId);
                 InstallWaiters.showToUser(ctx, confirm, R.string.notif_confirm_install, sessionId);
@@ -71,6 +72,7 @@ public class InstallResultReceiver extends BroadcastReceiver {
                 statusName(status) + (msg != null ? ": " + msg : ""));
         if (status == PackageInstaller.STATUS_SUCCESS && pkg != null) {
             ManagedApps.add(ctx, pkg);
+            InstallWaiters.announce(ctx, sessionId, pkg, intent.getLongExtra(EXTRA_VC, -1));
         }
     }
 

@@ -200,4 +200,6 @@
     <string name="notif_confirm_install">Installation bestätigen</string>
     <string name="notif_install_failed">Installation fehlgeschlagen</string>
     <string name="notif_tap">Zum Fortfahren tippen</string>
+    <string name="notif_updated_title">%1$s von deinem Assistenten aktualisiert</string>
+    <string name="notif_updated_text">Jetzt Version %1$d. Tippe zum Öffnen.</string>
 </resources>

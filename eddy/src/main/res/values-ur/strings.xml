@@ -200,4 +200,6 @@
     <string name="notif_confirm_install">انسٹال کی تصدیق کریں</string>
     <string name="notif_install_failed">انسٹال ناکام</string>
     <string name="notif_tap">جاری رکھنے کے لیے ٹیپ کریں</string>
+    <string name="notif_updated_title">آپ کے اسسٹنٹ نے %1$s اپ ڈیٹ کی</string>
+    <string name="notif_updated_text">اب ورژن %1$d ہے۔ کھولنے کے لیے ٹیپ کریں۔</string>
 </resources>

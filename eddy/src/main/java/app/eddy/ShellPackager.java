@@ -71,7 +71,7 @@ public final class ShellPackager {
                     }
                     data = patchManifest(data, rewrite, p.versionCode);
                 } else if (name.startsWith("res/") && name.endsWith(".png") && contains(data, ICON_MARKER)) {
-                    data = icon(p.name, p.color);
+                    data = icon(p, www);
                 }
                 put(zos, name, data, src.getMethod() == ZipEntry.STORED);
             }
@@ -104,6 +104,17 @@ public final class ShellPackager {
     }
 
     // ------------------------------------------------------------------ icon
+
+    /** The launcher icon: the app's own www/icon.png (scaled to 192 px) if it has one, else its initial. */
+    static byte[] icon(Projects.Project p, File www) {
+        File own = new File(www, "icon.png");
+        Bitmap src = own.isFile() ? android.graphics.BitmapFactory.decodeFile(own.getPath()) : null;
+        if (src == null) return icon(p.name, p.color);
+        Bitmap bmp = Bitmap.createScaledBitmap(src, 192, 192, true);
+        ByteArrayOutputStream bos = new ByteArrayOutputStream();
+        bmp.compress(Bitmap.CompressFormat.PNG, 100, bos);
+        return bos.toByteArray();
+    }
 
     static byte[] icon(String name, int color) {
         int size = 192;

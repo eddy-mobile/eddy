@@ -1415,6 +1415,7 @@ public class MainActivity extends Activity implements Log.Listener, RelayService
         String name, pkg, id;
         long built, installed;
         int color;
+        java.io.File icon;
     }
 
     private void loadApps() {
@@ -1428,6 +1429,7 @@ public class MainActivity extends Activity implements Log.Listener, RelayService
                     r.id = p.id;
                     r.built = p.versionCode;
                     r.color = p.color;
+                    r.icon = new java.io.File(p.wwwDir(), "icon.png");
                     r.installed = installedVersionCode(p.packageName);
                     rows.add(r);
                 }
@@ -1457,11 +1459,7 @@ public class MainActivity extends Activity implements Log.Listener, RelayService
             row.setGravity(Gravity.CENTER_VERTICAL);
             row.setPadding(0, dp(10), 0, dp(10));
 
-            TextView ico = text(r.name.isEmpty() ? "?" : r.name.substring(0, 1).toUpperCase(Locale.ROOT), 15, 0xFFFFFFFF);
-            ico.setGravity(Gravity.CENTER);
-            ico.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
-            ico.setBackground(shape(r.color, 0, 10));
-            row.addView(ico, new LinearLayout.LayoutParams(dp(36), dp(36)));
+            row.addView(appIcon(r.name, r.color, r.icon, 15, 10), new LinearLayout.LayoutParams(dp(36), dp(36)));
 
             LinearLayout col = new LinearLayout(this);
             col.setOrientation(LinearLayout.VERTICAL);
@@ -1954,11 +1952,8 @@ public class MainActivity extends Activity implements Log.Listener, RelayService
         LinearLayout head = card();
         LinearLayout top = new LinearLayout(this);
         top.setGravity(Gravity.CENTER_VERTICAL);
-        TextView ico = text(p.name.isEmpty() ? "?" : p.name.substring(0, 1).toUpperCase(Locale.ROOT), 20, 0xFFFFFFFF);
-        ico.setGravity(Gravity.CENTER);
-        ico.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
-        ico.setBackground(shape(p.color, 0, 14));
-        top.addView(ico, new LinearLayout.LayoutParams(dp(48), dp(48)));
+        top.addView(appIcon(p.name, p.color, new java.io.File(p.wwwDir(), "icon.png"), 20, 14),
+                new LinearLayout.LayoutParams(dp(48), dp(48)));
         LinearLayout col = new LinearLayout(this);
         col.setOrientation(LinearLayout.VERTICAL);
         col.setPadding(dp(14), 0, 0, 0);
@@ -2409,6 +2404,26 @@ public class MainActivity extends Activity implements Log.Listener, RelayService
         long max = 0;
         for (java.io.File k : kids) max = Math.max(max, newestFile(k));
         return max;
+    }
+
+    /** The app's own icon (www/icon.png) when it has one, otherwise its initial on its color. */
+    private View appIcon(String name, int color, java.io.File iconFile, int textSp, int radiusDp) {
+        if (iconFile != null && iconFile.isFile()) {
+            android.graphics.Bitmap bmp = android.graphics.BitmapFactory.decodeFile(iconFile.getPath());
+            if (bmp != null) {
+                android.widget.ImageView iv = new android.widget.ImageView(this);
+                iv.setImageBitmap(bmp);
+                iv.setScaleType(android.widget.ImageView.ScaleType.CENTER_CROP);
+                iv.setBackground(shape(color, 0, radiusDp));
+                iv.setClipToOutline(true);
+                return iv;
+            }
+        }
+        TextView ico = text(name.isEmpty() ? "?" : name.substring(0, 1).toUpperCase(Locale.ROOT), textSp, 0xFFFFFFFF);
+        ico.setGravity(Gravity.CENTER);
+        ico.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+        ico.setBackground(shape(color, 0, radiusDp));
+        return ico;
     }
 
     private void copyToClipboard(String label, String text) {

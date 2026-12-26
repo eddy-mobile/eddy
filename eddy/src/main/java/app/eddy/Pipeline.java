@@ -81,6 +81,15 @@ public final class Pipeline {
 
     /** Signs an unsigned APK with the user's key and starts the install. Returns the session id. */
     public static int signAndInstall(Context ctx, File unsigned, File work) throws Exception {
+        return signAndInstall(ctx, unsigned, work, false, false);
+    }
+
+    /**
+     * askUser: Android asks the user to confirm even an update (APKs from elsewhere).
+     * byAssistant: started by an assistant, so a silent update is announced with a notification.
+     */
+    public static int signAndInstall(Context ctx, File unsigned, File work, boolean askUser, boolean byAssistant)
+            throws Exception {
         Log log = Log.get(ctx);
         ApkSigning.Meta meta = ApkSigning.readMeta(ctx, unsigned);
         UserKey key = UserKey.loadOrCreate(ctx, log);
@@ -90,7 +99,7 @@ public final class Pipeline {
         ApkVerifier.Result res = ApkSigning.verify(signed);
         if (!res.isVerified()) throw new IllegalStateException("Signed APK is not valid: " + ApkSigning.describe(res));
         log.i("Signed and verified " + meta);
-        return SessionInstaller.install(ctx, signed, meta, log);
+        return SessionInstaller.install(ctx, signed, meta, log, askUser, byAssistant);
     }
 
     private static void describeExisting(Context ctx, ApkSigning.Meta meta, UserKey key, Log log) {

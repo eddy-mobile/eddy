@@ -200,4 +200,6 @@
     <string name="notif_confirm_install">نصب را تأیید کنید</string>
     <string name="notif_install_failed">نصب ناموفق بود</string>
     <string name="notif_tap">برای ادامه ضربه بزنید</string>
+    <string name="notif_updated_title">دستیار شما %1$s را به‌روزرسانی کرد</string>
+    <string name="notif_updated_text">اکنون نسخه %1$d. برای باز کردن ضربه بزنید.</string>
 </resources>

@@ -200,4 +200,6 @@
     <string name="notif_confirm_install">इंस्टॉल की पुष्टि करें</string>
     <string name="notif_install_failed">इंस्टॉल विफल</string>
     <string name="notif_tap">जारी रखने के लिए टैप करें</string>
+    <string name="notif_updated_title">आपके असिस्टेंट ने %1$s अपडेट किया</string>
+    <string name="notif_updated_text">अब वर्शन %1$d। खोलने के लिए टैप करें।</string>
 </resources>

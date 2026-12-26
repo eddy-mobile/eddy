@@ -74,6 +74,47 @@ public final class InstallWaiters {
         release(sessionId);
     }
 
+    // ---- installs started by an assistant: a silent one (no prompt shown) is announced afterwards
+
+    private static final Map<Integer, String> BY_ASSISTANT = new ConcurrentHashMap<>();
+    private static final java.util.Set<Integer> PROMPTED = ConcurrentHashMap.newKeySet();
+
+    static void byAssistant(int sessionId, String label) {
+        BY_ASSISTANT.put(sessionId, label == null ? "" : label);
+    }
+
+    /** The user saw a prompt for this session, so it was not silent. */
+    static void prompted(int sessionId) {
+        PROMPTED.add(sessionId);
+    }
+
+    /** After a successful install: tells the user when an assistant changed an app without them seeing it. */
+    static void announce(Context ctx, int sessionId, String pkg, long versionCode) {
+        String label = BY_ASSISTANT.remove(sessionId);
+        boolean seen = PROMPTED.remove(sessionId);
+        if (label == null || seen || foreground || pkg == null) return;
+        NotificationManager nm = ctx.getSystemService(NotificationManager.class);
+        nm.createNotificationChannel(new NotificationChannel(CHANNEL, ctx.getString(R.string.channel_install),
+                NotificationManager.IMPORTANCE_HIGH));
+        Intent open = ctx.getPackageManager().getLaunchIntentForPackage(pkg);
+        if (open == null) open = new Intent(ctx, MainActivity.class);
+        open.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        PendingIntent pi = PendingIntent.getActivity(ctx, pkg.hashCode(), open,
+                PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
+        Notification n = new Notification.Builder(ctx, CHANNEL)
+                .setSmallIcon(R.drawable.ic_stat_eddy)
+                .setContentTitle(ctx.getString(R.string.notif_updated_title, label.isEmpty() ? pkg : label))
+                .setContentText(ctx.getString(R.string.notif_updated_text, versionCode))
+                .setContentIntent(pi)
+                .setAutoCancel(true)
+                .build();
+        try {
+            nm.notify(pkg.hashCode(), n);
+        } catch (SecurityException ignored) {
+            // POST_NOTIFICATIONS not granted
+        }
+    }
+
     /** Install prompts the user has not answered yet, by package: Eddy shows them again when opened. */
     private static final Map<String, Intent> PENDING = new ConcurrentHashMap<>();
     private static final java.util.Set<Integer> SHOWN_ON_OPEN = ConcurrentHashMap.newKeySet();

@@ -242,7 +242,9 @@ public final class McpServer {
                 schema(new JSONObject(), new String[0]), true));
         t.put(tool("create_app",
                 "Create a new, empty app on the phone. app_id is a short technical id (lowercase letters, "
-                        + "digits, underscore; starts with a letter). name is the label shown under the icon.",
+                        + "digits, underscore; starts with a letter). name is the label shown under the icon. "
+                        + "The icon is the name's initial on a color, unless the app has its own icon.png (square PNG, "
+                        + "at least 192 px, written with encoding 'base64').",
                 schema(new JSONObject()
                         .put("app_id", prop("string", "e.g. shopping_list"))
                         .put("name", prop("string", "Label shown on the home screen, e.g. 'Lista spesa'"))
@@ -297,7 +299,7 @@ public final class McpServer {
                 schema(new JSONObject().put("app_id", prop("string", null)), new String[]{"app_id"}), false));
         t.put(tool("install_apk",
                 "Install an APK built elsewhere (e.g. a native app you compiled in your own environment). Eddy re-signs it "
-                        + "with the user's key and installs it. Give 'url' (https, downloaded by the phone), or upload the file "
+                        + "with the user's key and installs it; the phone always asks the user to confirm. Give 'url' (https, downloaded by the phone), or upload the file "
                         + "in parts: the same 'upload_id' for every part, 'part' from 1 to 'parts', 'data' = base64 of that "
                         + "part (at most 4 MB of APK per part); the install starts with the last part. With 'app_id' (an app "
                         + "created with a native type) the APK's application id must be that app's package. Apps from "
@@ -329,7 +331,8 @@ public final class McpServer {
                 .put("type", "object")
                 .put("properties", new JSONObject()
                         .put("path", prop("string", null))
-                        .put("content", prop("string", null)))
+                        .put("content", prop("string", null))
+                        .put("encoding", prop("string", "'base64' for binary files such as icon.png; text otherwise")))
                 .put("required", new JSONArray().put("path").put("content")));
     }
 
@@ -458,7 +461,9 @@ public final class McpServer {
             File dst = Projects.resolve(p, f.getString("path"));
             //noinspection ResultOfMethodCallIgnored
             dst.getParentFile().mkdirs();
-            byte[] bytes = f.getString("content").getBytes(StandardCharsets.UTF_8);
+            byte[] bytes = "base64".equals(f.optString("encoding"))
+                    ? android.util.Base64.decode(f.getString("content"), android.util.Base64.DEFAULT)
+                    : f.getString("content").getBytes(StandardCharsets.UTF_8);
             Files.write(dst.toPath(), bytes);
             sb.append(' ').append(f.getString("path")).append(" (").append(bytes.length).append(" B)");
         }
@@ -496,9 +501,17 @@ public final class McpServer {
         return sb.toString();
     }
 
+    /** Set while Eddy's own UI runs an install: the user started it, so no "updated by your assistant" notice. */
+    private static final ThreadLocal<Boolean> FROM_UI = new ThreadLocal<>();
+
+    private static boolean byAssistant() {
+        return !Boolean.TRUE.equals(FROM_UI.get());
+    }
+
     /** The same build + install the assistant uses, started from Eddy's own UI (app details → Install). */
     String buildAndInstallFromUi(String appId) throws Exception {
         Log.get(ctx).i("Install from Eddy: " + appId);
+        FROM_UI.set(true);
         try {
             Projects.Project p = Projects.get(ctx, appId);
             // A prompt still waiting (web or native): show it again instead of queueing a new install behind it.
@@ -512,6 +525,7 @@ public final class McpServer {
             }
             return buildAndInstall(new JSONObject().put("app_id", appId));
         } finally {
+            FROM_UI.remove();
             Busy.clear();
         }
     }
@@ -543,7 +557,7 @@ public final class McpServer {
             File unsigned = ShellPackager.build(ctx, p, new File(work, "unsigned.apk"));
             firstInstall = installedVersionCode(p.packageName) < 0;
             Busy.set(ctx.getString(R.string.busy_installing, p.name));
-            sessionId = Pipeline.signAndInstall(ctx, unsigned, work);
+            sessionId = Pipeline.signAndInstall(ctx, unsigned, work, false, byAssistant());
             p.save();
             built = System.currentTimeMillis() - t0;
         }
@@ -618,7 +632,7 @@ public final class McpServer {
                             + p.packageName + ": keep the build settings that take it from Eddy.");
                 }
                 Busy.set(ctx.getString(R.string.busy_installing, p.name));
-                int sessionId = Pipeline.signAndInstall(ctx, apk, dir);
+                int sessionId = Pipeline.signAndInstall(ctx, apk, dir, false, byAssistant());
                 p.installedBuild = p.lastBuild;
                 p.save();
                 NATIVE_SESSIONS.put(p.id, sessionId);
@@ -696,7 +710,8 @@ public final class McpServer {
             }
             boolean firstInstall = installedVersionCode(meta.packageName) < 0;
             Busy.set(ctx.getString(R.string.busy_installing, p != null ? p.name : meta.label));
-            int sessionId = Pipeline.signAndInstall(ctx, apk, apk.getParentFile());
+            // An APK from elsewhere: Android always asks the user, even for an update of an app they have.
+            int sessionId = Pipeline.signAndInstall(ctx, apk, apk.getParentFile(), true, byAssistant());
             if (p != null) {
                 p.versionCode = meta.versionCode;
                 p.save();

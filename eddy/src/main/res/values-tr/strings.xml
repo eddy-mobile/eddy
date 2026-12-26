@@ -200,4 +200,6 @@
     <string name="notif_confirm_install">Yüklemeyi onayla</string>
     <string name="notif_install_failed">Yükleme başarısız</string>
     <string name="notif_tap">Devam etmek için dokun</string>
+    <string name="notif_updated_title">Asistanın %1$s uygulamasını güncelledi</string>
+    <string name="notif_updated_text">Artık sürüm %1$d. Açmak için dokun.</string>
 </resources>
