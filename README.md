@@ -8,11 +8,10 @@ The assistant writes the code, Eddy packages it **on the phone**, signs it with 
 device and installs a brand new, custom-tailored app.
 
 <p align="center">
-  <img src="assets/screenshots/home.png" width="19%" alt="Home: assistant connected">
-  <img src="assets/screenshots/apps.png" width="19%" alt="Your apps">
-  <img src="assets/screenshots/app.png" width="19%" alt="App details">
-  <img src="assets/screenshots/connect.png" width="19%" alt="Connect Claude, ChatGPT or Gemini">
-  <img src="assets/screenshots/developer-tools.png" width="19%" alt="Developer tools">
+  <img src="assets/screenshots/home.png" width="24%" alt="Home: assistant connected">
+  <img src="assets/screenshots/apps.png" width="24%" alt="Your apps">
+  <img src="assets/screenshots/app.png" width="24%" alt="App details">
+  <img src="assets/screenshots/connect.png" width="24%" alt="Connect Claude, ChatGPT or Gemini">
 </p>
 
 > Status: **0.1.0, early release.**
